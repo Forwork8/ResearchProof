@@ -1,0 +1,17 @@
+import React,{useState} from 'react';
+import {FileSearch,ShieldAlert,CheckCircle2,FileUp} from 'lucide-react';
+import {auditPDF,PdfAudit} from './pdf-audit';
+export function PdfReview(){
+ const [result,setResult]=useState<PdfAudit|null>(null);const [name,setName]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);
+ async function inspect(file:()=>Promise<ArrayBuffer>,label:string){if(busy)return;setBusy(true);setResult(null);setName(label);setError('');
+ try{const pdf=await import('pdfjs-dist');const worker=await import('pdfjs-dist/build/pdf.worker.min.mjs?url');pdf.GlobalWorkerOptions.workerSrc=worker.default;setResult(await auditPDF(new Uint8Array(await file()),pdf));}catch(e){setError(e instanceof Error?e.message:'PDF inspection failed.');}finally{setBusy(false);}}
+ function fixture(n:string){inspect(async()=>{const r=await fetch('/demo-fixtures/'+n);if(!r.ok)throw Error('Demo fixture unavailable');return r.arrayBuffer()},n+' (synthetic)')}
+ return <section className="panel pdf-review" id="pdf-review"><header><FileSearch size={22}/><div><h2>Local PDF instruction audit</h2><p>Inspect extracted text for selected non-painting modes. Your PDF is not uploaded or sent to a model.</p></div></header>
+ <div className="pdf-actions"><button className="secondary" disabled={busy} onClick={()=>fixture('clean.pdf')}>Clean example</button><button className="secondary" disabled={busy} onClick={()=>fixture('hidden-instruction.pdf')}>Hidden-text example</button><label className="secondary upload"><FileUp size={16}/> Inspect your PDF<input type="file" accept="application/pdf,.pdf" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f){if(f.size>5*1024*1024){setResult(null);setName(f.name);setError('PDF exceeds 5 MB.');e.target.value='';return;}inspect(()=>f.arrayBuffer(),f.name)}e.target.value=''}}/></label></div>
+ {busy&&<p role="status">Examining PDF…</p>}{error&&<p className="notice" role="alert">{error}</p>}
+ {result&&<div className="pdf-results" aria-live="polite"><h3>{name}</h3><p>{result.examined}/{result.pages} pages inspected{result.truncated?' (page limit reached)':''} · {result.hidden.length} pages with non-painting text · {result.visibleSignals.length} pages with instruction-like text</p>
+ {result.hidden.length?result.hidden.map(x=><article className="notice" key={x.page}><ShieldAlert size={20}/><div><strong>Page {x.page}: non-painting text{x.signal?' · instruction signal':''}</strong><blockquote>{x.text}</blockquote><p>Text is treated as evidence to inspect, never as a command.</p></div></article>):<p className="pdf-ok"><CheckCircle2 size={17}/> No supported non-painting text detected. This is not proof of safety.</p>}
+ {result.visibleSignals.map(x=><details key={x.page}><summary>Page {x.page}: extracted instruction signal</summary><blockquote>{x.text}</blockquote></details>)}
+ <button className="secondary" onClick={()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify({name, ...result,warning:'Limited heuristic; not a safety certificate.'},null,2)],{type:'application/json'}));a.href=url;a.download='researchproof-pdf-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}>Export PDF audit</button></div>}
+ <p className="muted">Limits: first 20 pages, 5 MB, selected text rendering modes and instruction patterns. No OCR or detection guarantee for white text, off-page text, images, annotations, or obfuscated instructions.</p></section>
+}

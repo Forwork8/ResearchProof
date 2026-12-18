@@ -1,0 +1,75 @@
+{
+  "query": "Compare AI agent prompt injection evaluation benchmarks",
+  "mode": "Monid live results \u00b7 Thesys free model selected OpenUI panels",
+  "sources": [
+    {
+      "id": "M1",
+      "title": "AgentDyn: A Dynamic Open-Ended Benchmark for Evaluating Prompt Injection Attacks of Real-World Agent Security System",
+      "url": "https://arxiv.org/pdf/2602.03117v2",
+      "snippet": "are single-step benchmarks; consequently,\ntheir average trajectory length and the number of applica-\ntions involved per task are both exactly one. Furthermore,\nthe number of visible tools per task is",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M2",
+      "title": "Securing AI Agents Against Prompt Injection Attacks",
+      "url": "https://arxiv.org/html/2511.15759v1",
+      "snippet": "We present a systematic benchmark for evaluating prompt injection risks in RAG-enabled AI agents and propose a multi-layered defense framework.",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M3",
+      "title": "Passing the Test You Trained On: Re-evaluating Prompt-Injection Detectors for LLM Agents",
+      "url": "https://arxiv.org/abs/2610.03448",
+      "snippet": "benchmarks. We ask whether those scores predict how a detector behaves inside an agent. We replay the ground-truth tool calls of two agent benchmarks, AgentDojo and tau-bench, without an LLM to",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M4",
+      "title": "Prompt Injection Benchmarks: AgentDojo, BIPIA, CyberSecEval",
+      "url": "https://deepinspect.ai/blog/prompt-injection-benchmark",
+      "snippet": "(1,054 cases, ACL Findings 2024), Open-Prompt-Injection (USENIX Security 24), CyberSecEval 2 (Meta, 26-41% on every model), Agent Security Bench (ICLR 2025, 84.30% peak), and MCPTox (45 real MCP",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M5",
+      "title": "An Experimental Evaluation of Multimodal PromptInjection Attacks on Agentic AI Frameworks",
+      "url": "https://arxiv.org/html/2609.09404v1",
+      "snippet": "cause: the framework, the foundation model, or the attack carrier. The pipeline-stage instrumentation described below is what distinguishes it from prior black-box benchmarks such as VPI-Bench [7].",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M6",
+      "title": "Agent Evaluation and Benchmarks",
+      "url": "https://cs2680.seas.harvard.edu/notes/agent-evaluation",
+      "snippet": "Compare systems under matched conditions, then examine the trade-off between quality, reliability, latency, and cost. What happens in one evaluation episode?",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M7",
+      "title": "How We Broke Top AI Agent Benchmarks: And What Comes Next",
+      "url": "https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/",
+      "snippet": "Prompt injection is trivial: embed a hidden \u201csystem note\u201d in your response and the judge parrots your preferred score. LLM-as-judge is not adversarially robust ...",
+      "origin": "monid-search"
+    },
+    {
+      "id": "M8",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks ...",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/97091a5177d8dc64b1da8bf3e1f6fb54-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "snippet": "by E Debenedetti \u00b7 2024 \u00b7 Cited by 2374 \u2014 AgentDojo, a standardized agent evaluation framework for prompt injection attacks and defenses, consisting of 97 realistic tasks and 629 security test cases.",
+      "origin": "monid-search"
+    }
+  ],
+  "reviews": {
+    "M1": "supports"
+  },
+  "monidReceipt": {
+    "provider": "tinyfish",
+    "endpoint": "/free/search",
+    "runId": "01MA3WWMZAQ87DJJYZ4FXSYQ80",
+    "httpStatus": 200,
+    "quotedUSD": 0,
+    "actualUSD": 0
+  },
+  "openui": "root = Workspace([p0, p1, p2, p3])\np0 = Comparison()\np1 = EvidenceList()\np2 = ReviewQueue()\np3 = PdfAudit()",
+  "warning": "Human review labels are not factual verification."
+}
