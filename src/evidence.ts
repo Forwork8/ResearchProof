@@ -30,3 +30,20 @@ export function normalizeMonid(value:unknown):Source[]{
  };
  visit(value);return found;
 }
+
+export function validateOpenUI(raw:unknown):raw is string {
+ if(typeof raw!=='string'||raw.length>1500)return false;
+ const lines=raw.trim().split(/\r?\n/).map(x=>x.trim());
+ const root=/^root\s*=\s*Workspace\(\[\s*(p[0-4](?:\s*,\s*p[0-4]){2,4})\s*\]\)$/.exec(lines[0]);
+ if(!root)return false;
+ const refs=root[1].split(',').map(x=>x.trim());
+ if(new Set(refs).size!==refs.length||lines.length!==refs.length+1)return false;
+ const nodes=new Map<string,string>();
+ for(const line of lines.slice(1)){
+ const m=/^(p[0-4])\s*=\s*(EvidenceList|Comparison|RiskReview|ReviewQueue|PdfAudit)\(\)$/.exec(line);
+ if(!m||nodes.has(m[1]))return false;
+ nodes.set(m[1],m[2]);
+ }
+ const names=refs.map(x=>nodes.get(x));
+ return names.every(Boolean)&&new Set(names).size===names.length&&['EvidenceList','ReviewQueue','PdfAudit'].every(x=>names.includes(x));
+}
